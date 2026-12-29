@@ -3,21 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Для любимой мамы ❤️</title>
+    <title>Уютный уголок и Помощник ✨⚖️</title>
     <style>
         :root {
             --glass-bg: rgba(255, 255, 255, 0.16);
-            --glass-bg-strong: rgba(255, 255, 255, 0.24);
             --glass-border: rgba(255, 255, 255, 0.45);
-            --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0.03) 100%);
+            --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0.04) 100%);
             --text: #ffffff;
-            --text-soft: rgba(255, 255, 255, 0.85);
-            --accent-pink: #ff6ec4;
-            --accent-purple: #7873f5;
-            --shadow: 0 12px 32px rgba(45, 12, 78, 0.35);
+            --text-soft: rgba(255, 255, 255, 0.88);
+            --shadow: 0 12px 32px rgba(25, 18, 70, 0.35);
             --radius: 24px;
         }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -25,94 +21,65 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-
         body {
-            background: linear-gradient(135deg, #2d0b4e 0%, #6b1d7a 35%, #b8297b 70%, #e64980 100%);
+            background: linear-gradient(135deg, #c83789 0%, #8b36a8 32%, #4e4bc6 66%, #1c85d8 100%);
             background-attachment: fixed;
             color: var(--text);
-            padding-bottom: 95px;
+            padding-bottom: 105px;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
         }
-
-        /* Декоративные световые блики на фоне для усиления эффекта стекла */
         body::before, body::after {
             content: '';
             position: fixed;
             border-radius: 50%;
-            filter: blur(70px);
+            filter: blur(75px);
             z-index: 0;
             pointer-events: none;
         }
-
         body::before {
-            width: 280px;
-            height: 280px;
-            background: radial-gradient(circle, rgba(255, 182, 225, 0.65), transparent 70%);
-            top: -60px;
-            left: -60px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 155, 220, 0.6), transparent 70%);
+            top: -70px;
+            left: -70px;
         }
-
         body::after {
-            width: 320px;
-            height: 320px;
-            background: radial-gradient(circle, rgba(168, 120, 255, 0.55), transparent 70%);
-            bottom: 40px;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(86, 214, 255, 0.55), transparent 70%);
+            bottom: 30px;
             right: -80px;
         }
-
-        /* Шапка */
         header {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             background: var(--glass-shine);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1.5px solid var(--glass-border);
-            padding: 24px 20px 26px;
+            padding: 20px 18px 22px;
             border-bottom-left-radius: 30px;
             border-bottom-right-radius: 30px;
             text-align: center;
-            box-shadow: var(--shadow), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+            box-shadow: var(--shadow), inset 0 1px 1px rgba(255, 255, 255, 0.75);
         }
-
-        header h1 {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 5px;
-            text-shadow: 0 2px 10px rgba(74, 14, 92, 0.35);
-        }
-
-        header p {
-            font-size: 14px;
-            color: var(--text-soft);
-        }
-
-        /* Контейнер страниц */
+        header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(35, 15, 75, 0.35); }
+        header p { font-size: 13px; color: var(--text-soft); }
         .container {
             position: relative;
             z-index: 1;
-            max-width: 600px;
+            max-width: 680px;
             margin: 0 auto;
-            padding: 18px 16px;
+            padding: 16px 15px;
         }
-
-        .page {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .page.active {
-            display: block;
-        }
-
+        .page { display: none; animation: fadeIn 0.28s ease; }
+        .page.active { display: block; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Стеклянные карточки с белым блеском */
         .card {
             position: relative;
             background: var(--glass-shine);
@@ -120,151 +87,39 @@
             -webkit-backdrop-filter: blur(18px);
             border: 1.5px solid var(--glass-border);
             border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
             box-shadow: var(--shadow), inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
             overflow: hidden;
         }
-
-        /* Белый глянцевый блик сверху карточки */
         .card::before {
             content: '';
             position: absolute;
             top: 0;
             left: -10%;
             width: 120%;
-            height: 45%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 100%);
+            height: 42%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 100%);
             pointer-events: none;
         }
-
-        .card h2 {
-            font-size: 20px;
-            margin-bottom: 8px;
-            color: #ffffff;
-            text-shadow: 0 1px 6px rgba(80, 15, 95, 0.35);
-        }
-
-        .card h3 {
-            font-size: 17px;
-            margin-bottom: 6px;
-            color: #ffffff;
-        }
-
-        /* Банка комплиментов */
-        .jar-wrapper {
-            text-align: center;
-            padding: 10px 0;
-        }
-
-        .jar-visual {
-            width: 154px;
-            height: 184px;
-            margin: 18px auto 22px;
-            background: linear-gradient(145deg, rgba(255,255,255,0.45) 0%, rgba(255,182,230,0.22) 55%, rgba(162,110,255,0.28) 100%);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 2px solid rgba(255, 255, 255, 0.75);
-            border-radius: 28px 28px 44px 44px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 56px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 14px 30px rgba(45, 10, 75, 0.35),
-                        inset 0 4px 12px rgba(255, 255, 255, 0.8),
-                        inset 0 -14px 24px rgba(255, 110, 196, 0.35);
-        }
-
-        /* Крышка банки */
-        .jar-visual::before {
-            content: '';
-            position: absolute;
-            top: -16px;
-            width: 104px;
-            height: 15px;
-            background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,190,235,0.9), rgba(255,255,255,0.7));
-            border: 1.5px solid rgba(255,255,255,0.9);
-            border-radius: 9px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-
-        /* Вертикальный белый блик на стекле банки */
-        .jar-visual::after {
-            content: '';
-            position: absolute;
-            top: 18px;
-            left: 16px;
-            width: 14px;
-            height: 115px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.1));
-            border-radius: 10px;
-            transform: rotate(-4deg);
-        }
-
-        .jar-visual:active {
-            transform: scale(0.94) rotate(-3deg);
-        }
-
-        .compliment-box {
-            min-height: 94px;
-            background: rgba(255, 255, 255, 0.22);
-            border-radius: 18px;
-            padding: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-size: 17px;
-            font-weight: 600;
-            line-height: 1.45;
-            color: #ffffff;
-            margin-bottom: 16px;
-            border: 1.5px solid rgba(255, 255, 255, 0.55);
-            box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.45);
-            transition: opacity 0.2s ease;
-        }
-
+        .card h2 { font-size: 19px; margin-bottom: 8px; text-shadow: 0 1px 6px rgba(30, 15, 75, 0.3); }
+        .card h3 { font-size: 16px; margin-bottom: 8px; }
         .btn {
             position: relative;
-            background: linear-gradient(135deg, rgba(255, 110, 196, 0.85) 0%, rgba(142, 84, 233, 0.85) 100%);
+            background: linear-gradient(135deg, rgba(235, 95, 185, 0.88) 0%, rgba(62, 145, 245, 0.88) 100%);
             color: white;
-            border: 1.5px solid rgba(255, 255, 255, 0.7);
-            padding: 14px 22px;
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            padding: 13px 18px;
             border-radius: 16px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
             transition: 0.2s;
-            box-shadow: 0 8px 20px rgba(70, 15, 110, 0.35), inset 0 1.5px 1px rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 20px rgba(30, 25, 90, 0.3), inset 0 1.5px 1px rgba(255, 255, 255, 0.8);
             overflow: hidden;
         }
-
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -75%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-            transform: skewX(-25deg);
-            animation: shineSweep 4s infinite;
-        }
-
-        @keyframes shineSweep {
-            0% { left: -75%; }
-            25% { left: 125%; }
-            100% { left: 125%; }
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
+        .btn:active { transform: scale(0.98); }
         .btn-outline {
             background: rgba(255, 255, 255, 0.16);
             color: #ffffff;
@@ -272,213 +127,326 @@
             margin-top: 8px;
             box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
-
-        .btn-outline::after {
-            display: none;
+        .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 12px; width: auto; }
+        .jar-wrapper { text-align: center; padding: 6px 0; }
+        .jar-visual {
+            width: 146px;
+            height: 174px;
+            margin: 16px auto 18px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.45) 0%, rgba(255,182,230,0.22) 50%, rgba(110,195,255,0.28) 100%);
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.78);
+            border-radius: 28px 28px 44px 44px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 14px 30px rgba(30, 20, 75, 0.35), inset 0 4px 12px rgba(255, 255, 255, 0.8);
         }
-
-        .stats-text {
-            font-size: 13px;
-            color: var(--text-soft);
-            margin-top: 12px;
+        .jar-visual::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            width: 98px;
+            height: 14px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(220,235,255,0.95), rgba(255,255,255,0.7));
+            border: 1.5px solid rgba(255,255,255,0.9);
+            border-radius: 9px;
         }
-
-        /* Фильтры */
+        .jar-visual::after {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 15px;
+            width: 13px;
+            height: 108px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.1));
+            border-radius: 10px;
+            transform: rotate(-4deg);
+        }
+        .jar-visual:active { transform: scale(0.94) rotate(-3deg); }
+        .compliment-box {
+            min-height: 88px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.45;
+            margin-bottom: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+        }
         .chips {
             display: flex;
             gap: 8px;
             overflow-x: auto;
             padding-bottom: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             scrollbar-width: none;
         }
-
         .chips::-webkit-scrollbar { display: none; }
-
         .chip {
-            padding: 9px 16px;
+            padding: 8px 15px;
             border-radius: 20px;
             background: rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border: 1.5px solid rgba(255, 255, 255, 0.42);
             color: #ffffff;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
-            box-shadow: inset 0 1px 1px rgba(255,255,255,0.45);
         }
-
         .chip.active {
-            background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,225,245,0.85));
-            color: #6b1d7a;
+            background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(225,242,255,0.88));
+            color: #46257a;
             border-color: #ffffff;
-            box-shadow: 0 4px 14px rgba(255, 255, 255, 0.35);
         }
-
-        /* Рецепты и причёски */
         .tag {
             display: inline-block;
             font-size: 12px;
             font-weight: 700;
-            padding: 4px 12px;
+            padding: 4px 11px;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.24);
             border: 1px solid rgba(255, 255, 255, 0.55);
-            color: #ffffff;
             margin-bottom: 8px;
         }
-
-        .recipe-meta {
-            font-size: 13px;
-            color: var(--text-soft);
-            margin-bottom: 10px;
-            line-height: 1.45;
-        }
-
-        .recipe-list {
-            padding-left: 18px;
-            margin: 8px 0 12px;
-            font-size: 14px;
-            line-height: 1.55;
-            color: rgba(255, 255, 255, 0.94);
-        }
-
+        .recipe-meta { font-size: 13px; color: var(--text-soft); margin-bottom: 8px; }
+        .recipe-list { padding-left: 18px; margin: 8px 0 12px; font-size: 14px; line-height: 1.5; }
         .step-text {
             font-size: 14px;
             line-height: 1.55;
-            color: #ffffff;
-            background: rgba(45, 11, 78, 0.28);
+            background: rgba(22, 20, 72, 0.3);
             border: 1px solid rgba(255, 255, 255, 0.28);
-            padding: 12px 14px;
+            padding: 12px;
             border-radius: 14px;
             white-space: pre-line;
         }
-
-        /* Поля ввода */
-        input, select, textarea {
-            width: 100%;
-            padding: 12px 14px;
-            margin-bottom: 10px;
-            border-radius: 14px;
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
-            font-size: 15px;
-            background: rgba(255, 255, 255, 0.18);
-            color: #ffffff;
-            outline: none;
-            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
-        }
-
-        input::placeholder, textarea::placeholder {
-            color: rgba(255, 255, 255, 0.72);
-        }
-
-        select option {
-            background: #5a1869;
-            color: #ffffff;
-        }
-
         .fav-btn {
             float: right;
             background: rgba(255, 255, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.45);
             border-radius: 50%;
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 19px;
+            font-size: 18px;
             cursor: pointer;
         }
-
-        /* Нижняя стеклянная навигация */
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            outline: none;
+        }
+        input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.72); }
+        select option { background: #3c2b7a; color: #ffffff; }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .module-tile {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.48);
+            border-radius: 18px;
+            padding: 14px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.65);
+        }
+        .module-tile:active, .module-tile.active-mod {
+            background: rgba(255, 255, 255, 0.34);
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .module-tile .m-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+        .module-tile .m-title { font-size: 14px; font-weight: 700; }
+        .doc-preview {
+            background: rgba(18, 22, 64, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            font-family: "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            margin-top: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .note-item {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .note-item.notified { border-color: #7ef9ff; background: rgba(126, 249, 255, 0.16); }
+        .note-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.24);
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+        .voice-dock {
+            position: fixed;
+            bottom: 84px;
+            right: 16px;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .voice-status-bubble {
+            background: rgba(24, 20, 72, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            max-width: 260px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+            display: none;
+        }
+        .voice-status-bubble.show { display: block; }
+        .ptt-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff5ebc 0%, #3aa0ff 100%);
+            border: 2.5px solid #ffffff;
+            color: #ffffff;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(25, 20, 85, 0.5), inset 0 2px 4px rgba(255,255,255,0.85);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .ptt-btn.listening {
+            transform: scale(1.14);
+            background: linear-gradient(135deg, #ff2a6d 0%, #05d9e8 100%);
+            box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.25), 0 12px 30px rgba(5, 217, 232, 0.65);
+        }
         nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(58, 16, 86, 0.55);
+            background: rgba(34, 24, 84, 0.65);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             display: flex;
             justify-content: space-around;
-            padding: 10px 6px 15px;
+            padding: 9px 4px 14px;
             border-top: 1.5px solid rgba(255, 255, 255, 0.45);
-            box-shadow: 0 -8px 28px rgba(25, 5, 45, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            box-shadow: 0 -8px 28px rgba(20, 12, 55, 0.45);
             border-top-left-radius: 26px;
             border-top-right-radius: 26px;
             z-index: 100;
         }
-
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
             background: none;
             border: none;
-            color: rgba(255, 255, 255, 0.65);
-            font-size: 12px;
+            color: rgba(255, 255, 255, 0.68);
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
-            gap: 4px;
+            gap: 3px;
             flex: 1;
-            transition: 0.2s;
         }
-
-        .nav-item span.icon {
-            font-size: 22px;
-            padding: 4px 14px;
-            border-radius: 14px;
-            transition: 0.2s;
+        .nav-item span.icon { font-size: 20px; padding: 4px 11px; border-radius: 13px; transition: 0.2s; }
+        .nav-item.active { color: #ffffff; }
+        .nav-item.active span.icon { background: rgba(255, 255, 255, 0.24); border: 1px solid rgba(255, 255, 255, 0.55); }
+        .toast-alert {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            background: linear-gradient(135deg, rgba(40, 24, 95, 0.94), rgba(22, 110, 195, 0.94));
+            border: 1.5px solid #ffffff;
+            border-radius: 20px;
+            padding: 14px 18px;
+            width: 92%;
+            max-width: 440px;
+            box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+            display: none;
         }
-
-        .nav-item.active {
-            color: #ffffff;
-        }
-
-        .nav-item.active span.icon {
-            background: rgba(255, 255, 255, 0.24);
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
-        }
+        .toast-alert.show { display: block; animation: fadeIn 0.3s ease; }
     </style>
 </head>
 <body>
 
+<div class="toast-alert" id="inapp-toast">
+    <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;" id="toast-title">🔔 Напоминание о встрече</div>
+    <div style="font-size: 13px; opacity: 0.92;" id="toast-body"></div>
+    <button class="btn btn-sm" style="margin-top: 8px;" onclick="closeToast()">Понятно</button>
+</div>
+
 <header>
-    <h1>Уютный уголок для мамы ❤️</h1>
-    <p id="header-subtitle">Тёплые слова каждый день</p>
+    <h1>Уютный уголок и Помощник ✨</h1>
+    <p id="header-subtitle">Зажмите микрофон справа снизу для голосовой команды</p>
 </header>
 
 <div class="container">
 
-    <!-- СТРАНИЦА 1: БАНКА КОМПЛИМЕНТОВ -->
     <section id="page-jar" class="page active">
         <div class="card jar-wrapper">
-            <h2>Волшебная баночка</h2>
-            <p style="font-size: 14px; color: var(--text-soft);">Нажми на баночку или кнопку ниже, чтобы достать записку</p>
+            <h2>Волшебная баночка 💖</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Нажмите на баночку или скажите: «Открой комплимент»</p>
 
             <div class="jar-visual" onclick="pullCompliment()">💌</div>
 
             <div class="compliment-box" id="compliment-display">
-                Нажми на кнопку, чтобы открыть первый комплимент ✨
+                Нажмите на кнопку, чтобы открыть первый комплимент ✨
             </div>
 
             <button class="btn" onclick="pullCompliment()">Достать записку 💖</button>
-            <div class="stats-text" id="jar-stats">Открыто записок: 0 из 15</div>
+            <div style="font-size: 13px; color: var(--text-soft); margin-top: 10px;" id="jar-stats">Открыто записок: 0 из 15</div>
         </div>
 
         <div class="card">
             <h3>Добавить свою записку</h3>
-            <p style="font-size: 13px; color: var(--text-soft); margin-bottom: 10px;">Сохранится в памяти телефона</p>
             <input type="text" id="new-compliment-input" placeholder="Например: У тебя самая красивая улыбка...">
             <button class="btn btn-outline" onclick="addCustomCompliment()">Положить в баночку +</button>
         </div>
     </section>
 
-    <!-- СТРАНИЦА 2: РЕЦЕПТЫ -->
     <section id="page-recipes" class="page">
         <div class="chips" id="recipe-filters">
             <button class="chip active" onclick="filterRecipes('all', this)">Все</button>
@@ -505,7 +473,6 @@
         </div>
     </section>
 
-    <!-- СТРАНИЦА 3: ПРИЧЁСКИ С ПЛОЙКАМИ -->
     <section id="page-hair" class="page">
         <div class="chips" id="hair-filters">
             <button class="chip active" onclick="filterHair('all', this)">Все бренды</button>
@@ -517,25 +484,136 @@
 
         <div id="hair-container"></div>
     </section>
+    <section id="page-lawyer" class="page">
+        <div class="card">
+            <h2>⚖️ Адвокатские модули</h2>
+            <p style="font-size: 13px; color: var(--text-soft); margin-bottom: 12px;">Выберите модуль для формирования документа или просмотра реквизитов</p>
+
+            <div class="modules-grid">
+                <div class="module-tile active-mod" id="mod-btn-order" onclick="openLawyerModule('order', this)">
+                    <span class="m-icon">📜</span>
+                    <span class="m-title">Ордер адвоката</span>
+                </div>
+                <div class="module-tile" id="mod-btn-request" onclick="openLawyerModule('request', this)">
+                    <span class="m-icon">📨</span>
+                    <span class="m-title">Адвокатский запрос</span>
+                </div>
+                <div class="module-tile" id="mod-btn-claim" onclick="openLawyerModule('claim', this)">
+                    <span class="m-icon">🏛️</span>
+                    <span class="m-title">Шаблон иска</span>
+                </div>
+                <div class="module-tile" id="mod-btn-contacts" onclick="openLawyerModule('contacts', this)">
+                    <span class="m-icon">📞</span>
+                    <span class="m-title">Контактные данные</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card lawyer-submod" id="submod-order">
+            <h3>📜 Ордер адвоката</h3>
+            <input type="text" id="ord-num" placeholder="Номер ордера (например: № 0451)">
+            <input type="date" id="ord-date">
+            <input type="text" id="ord-advocate" placeholder="ФИО адвоката и реестровый номер">
+            <input type="text" id="ord-bureau" placeholder="Адвокатское образование (коллегия / кабинет)">
+            <input type="text" id="ord-client" placeholder="Кому поручается защита / представительство (ФИО)">
+            <input type="text" id="ord-organ" placeholder="Наименование суда / следственного органа">
+            <input type="text" id="ord-basis" placeholder="Основание выдачи (Соглашение № ... от ...)">
+            <button class="btn" onclick="generateOrder()">Сформировать ордер</button>
+            <div class="doc-preview" id="order-output" style="display:none;"></div>
+            <button class="btn btn-outline" id="copy-order-btn" style="display:none;" onclick="copyDoc('order-output')">Скопировать текст ордера 📋</button>
+        </div>
+
+        <div class="card lawyer-submod" id="submod-request" style="display:none;">
+            <h3>📨 Адвокатский запрос (ст. 6.1 ФЗ № 63-ФЗ)</h3>
+            <input type="text" id="req-to" placeholder="Куда направляется (Орган / Организация / Руководителю)">
+            <input type="text" id="req-address" placeholder="Адрес получателя">
+            <input type="text" id="req-advocate" placeholder="ФИО адвоката, рег. номер, ордер">
+            <input type="text" id="req-client" placeholder="В чьих интересах (ФИО доверителя)">
+            <textarea id="req-info" rows="3" placeholder="Какие сведения или документы запрашиваются..."></textarea>
+            <button class="btn" onclick="generateRequest()">Сформировать адвокатский запрос</button>
+            <div class="doc-preview" id="request-output" style="display:none;"></div>
+            <button class="btn btn-outline" id="copy-request-btn" style="display:none;" onclick="copyDoc('request-output')">Скопировать запрос 📋</button>
+        </div>
+
+        <div class="card lawyer-submod" id="submod-claim" style="display:none;">
+            <h3>🏛️ Быстрый конструктор искового заявления</h3>
+            <input type="text" id="cl-court" placeholder="Наименование суда">
+            <input type="text" id="cl-plaintiff" placeholder="Истец (ФИО, адрес, телефон)">
+            <input type="text" id="cl-defendant" placeholder="Ответчик (ФИО / Организация, адрес)">
+            <input type="text" id="cl-price" placeholder="Цена иска (в рублях, если есть)">
+            <textarea id="cl-essence" rows="3" placeholder="Суть нарушенного права и требования..."></textarea>
+            <button class="btn" onclick="generateClaim()">Собрать черновик иска</button>
+            <div class="doc-preview" id="claim-output" style="display:none;"></div>
+            <button class="btn btn-outline" id="copy-claim-btn" style="display:none;" onclick="copyDoc('claim-output')">Скопировать черновик иска 📋</button>
+        </div>
+
+        <div class="card lawyer-submod" id="submod-contacts" style="display:none;">
+            <h3>📞 Контактные данные и реквизиты кабинета</h3>
+            <p style="font-size: 13px; color: var(--text-soft); margin-bottom: 10px;">Сохраняются в памяти браузера для быстрого доступа и подстановки</p>
+            <input type="text" id="cnt-fio" placeholder="ФИО адвоката / специалиста">
+            <input type="text" id="cnt-reg" placeholder="Реестровый номер / Удостоверение">
+            <input type="text" id="cnt-chamber" placeholder="Адвокатская палата / Коллегия">
+            <input type="tel" id="cnt-phone" placeholder="Рабочий телефон (+7...)">
+            <input type="email" id="cnt-email" placeholder="Электронная почта">
+            <input type="text" id="cnt-office" placeholder="Адрес офиса / приёма граждан">
+            <input type="text" id="cnt-hours" placeholder="Часы приёма">
+            <button class="btn" onclick="saveLawyerContacts()">Сохранить контактные данные 💾</button>
+
+            <div class="doc-preview" id="contacts-card-view" style="margin-top: 12px;"></div>
+        </div>
+    </section>
+
+    <section id="page-notebook" class="page">
+        <div class="card">
+            <h2>📒 Записная книжка и встречи</h2>
+            <p style="font-size: 13px; color: var(--text-soft); margin-bottom: 10px;">Добавьте дату, время, телефон и описание встречи — придёт уведомление на рабочий стол.</p>
+            <button class="btn btn-outline btn-sm" id="notif-perm-btn" style="margin-bottom: 12px;" onclick="requestDesktopNotifications()">🔔 Включить уведомления рабочего стола</button>
+
+            <input type="text" id="nb-title" placeholder="Название встречи / события (например: Заседание / Врач)">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <input type="date" id="nb-date">
+                <input type="time" id="nb-time">
+            </div>
+            <input type="tel" id="nb-phone" placeholder="Номер телефона контакта (+7...)">
+            <textarea id="nb-note" rows="2" placeholder="Заметка, адрес или детали..."></textarea>
+            <button class="btn" onclick="addNotebookEntry()">Сохранить запись и поставить напоминание ⏰</button>
+        </div>
+
+        <div class="card">
+            <h3>Ближайшие встречи и записи</h3>
+            <div id="notebook-list"></div>
+        </div>
+    </section>
 
 </div>
 
-<!-- НИЖНЯЯ НАВИГАЦИЯ -->
+<div class="voice-dock">
+    <div class="voice-status-bubble" id="voice-bubble">🎙️ Удерживайте кнопку и говорите...</div>
+    <button class="ptt-btn" id="ptt-button" title="Удерживайте для голосовой команды (или зажмите Пробел на ПК)">🎙️</button>
+</div>
+
 <nav>
-    <button class="nav-item active" onclick="switchPage('jar', 'Тёплые слова каждый день', this)">
+    <button class="nav-item active" id="nav-jar" onclick="switchPage('jar', 'Тёплые слова каждый день 💖', this)">
         <span class="icon">🫙</span>
         <span>Баночка</span>
     </button>
-    <button class="nav-item" onclick="switchPage('recipes', 'Вкусные идеи на каждый день', this)">
+    <button class="nav-item" id="nav-recipes" onclick="switchPage('recipes', 'Вкусные идеи на каждый день 🍽️', this)">
         <span class="icon">🍽️</span>
         <span>Рецепты</span>
     </button>
-    <button class="nav-item" onclick="switchPage('hair', 'Идеи укладок с плойками', this)">
+    <button class="nav-item" id="nav-hair" onclick="switchPage('hair', 'Идеи укладок с плойками 💇‍♀️', this)">
         <span class="icon">💇‍♀️</span>
         <span>Причёски</span>
     </button>
+    <button class="nav-item" id="nav-lawyer" onclick="switchPage('lawyer', 'Адвокатские модули и документы ⚖️', this)">
+        <span class="icon">⚖️</span>
+        <span>Адвокат</span>
+    </button>
+    <button class="nav-item" id="nav-notebook" onclick="switchPage('notebook', 'Записная книжка и уведомления 📒', this)">
+        <span class="icon">📒</span>
+        <span>Записи</span>
+    </button>
 </nav>
-
 <script>
     const defaultCompliments = [
         "Мам, ты самая добрая, мудрая и красивая женщина на свете!",
@@ -557,161 +635,118 @@
 
     const defaultRecipes = [
         {
-            id: 1,
-            cat: 'breakfast',
-            catName: '🍳 Завтрак',
-            title: 'Нежные сырники с ванилью',
-            time: '20 мин',
+            id: 1, cat: 'breakfast', catName: '🍳 Завтрак', title: 'Нежные сырники с ванилью', time: '20 мин',
             ingredients: ['Творог 9% — 400 г', 'Яйцо — 1 шт.', 'Мука — 3 ст. л.', 'Сахар — 2 ст. л.', 'Ванилин — щепотка'],
-            steps: 'Разомни творог вилкой с яйцом, сахаром и ванилином. Добавь муку, сформируй шайбочки и обжарь на медленном огне по 3–4 минуты с каждой стороны до золотистой корочки.'
+            steps: 'Разомните творог вилкой с яйцом, сахаром и ванилином. Добавьте муку, сформируйте шайбочки и обжарьте на медленном огне по 3–4 минуты с каждой стороны до золотистой корочки.'
         },
         {
-            id: 2,
-            cat: 'breakfast',
-            catName: '🍳 Завтрак',
-            title: 'Омлет пуляр (пышный как облако)',
-            time: '15 мин',
+            id: 2, cat: 'breakfast', catName: '🍳 Завтрак', title: 'Омлет пуляр (пышный как облако)', time: '15 мин',
             ingredients: ['Яйца — 3 шт.', 'Молоко — 30 мл', 'Соль — по вкусу', 'Сливочное масло — 15 г'],
-            steps: 'Отдели белки от желтков. Желтки взбей с молоком и солью, белки — в крепкую пену. Вылей желтки на сковороду, сверху выложи белки, накрой крышкой и готовь 5–7 минут на слабом огне.'
+            steps: 'Отделите белки от желтков. Желтки взбейте с молоком и солью, белки — в крепкую пену. Вылейте желтки на сковороду, сверху выложите белки, накройте крышкой и готовьте 5–7 минут на слабом огне.'
         },
         {
-            id: 3,
-            cat: 'lunch',
-            catName: '🍲 Обед',
-            title: 'Сливочный суп с курицей и сыром',
-            time: '35 мин',
-            ingredients: ['Куриное филе — 300 г', 'Плавленый сыр — 150 г', 'Картофель — 3 шт.', 'Морковь и лук — по 1 шт.', 'Зелень'],
-            steps: 'Отвари курицу 15 минут, добавь нарезанный картофель и пассерованные морковь с луком. В конце добавь плавленый сыр, перемешай до растворения и посыпь зеленью.'
+            id: 3, cat: 'lunch', catName: '🍲 Обед', title: 'Сливочный суп с курицей и сыром', time: '35 мин',
+            ingredients: ['Куриное филе — 300 г', 'Картофель — 3 шт.', 'Морковь — 1 шт.', 'Плавленый сыр — 150 г', 'Зелень — пучок'],
+            steps: 'Отварите куриное филе 15 минут, нарежьте кусочками. В бульон добавьте нарезанный картофель и пассерованную морковь. Через 12 минут добавьте плавленый сыр, размешайте до растворения и посыпьте зеленью.'
         },
         {
-            id: 4,
-            cat: 'lunch',
-            catName: '🍲 Обед',
-            title: 'Паста с курицей и грибами в сливках',
-            time: '25 мин',
-            ingredients: ['Спагетти — 250 г', 'Куриное филе — 250 г', 'Шампиньоны — 200 г', 'Сливки 20% — 200 мл', 'Чеснок — 1 зубчик'],
-            steps: 'Обжарь кусочки курицы с грибами и чесноком 7 минут, залей сливками и туши 5 минут. Смешай с отваренными спагетти и посыпь тёртым сыром.'
+            id: 4, cat: 'lunch', catName: '🍲 Обед', title: 'Паста с индейкой в нежном соусе', time: '25 мин',
+            ingredients: ['Филе индейки — 350 г', 'Спагетти — 250 г', 'Сливки 20% — 200 мл', 'Чеснок — 1 зубчик', 'Твёрдый сыр — 50 г'],
+            steps: 'Обжарьте кусочки индейки до румяности, влейте сливки с чесноком и тушите 7 минут. Смешайте с отваренными спагетти и посыпьте тёртым сыром.'
         },
         {
-            id: 5,
-            cat: 'dinner',
-            catName: '🥗 Ужин',
-            title: 'Запечённый лосось (или форель) с лимоном и травами',
-            time: '25 мин',
-            ingredients: ['Стейк рыбы — 2 шт.', 'Лимон — 2 дольки', 'Оливковое масло — 1 ст. л.', 'Итальянские травы, соль'],
-            steps: 'Смажь рыбу маслом, натри солью и травами, сверху положи дольку лимона. Запекай в фольге 18–20 минут при 190 °C. Подавай со свежим салатом.'
+            id: 5, cat: 'dinner', catName: '🥗 Ужин', title: 'Запечённая красная рыба с лимоном', time: '25 мин',
+            ingredients: ['Стейк форели или сёмги — 2 шт.', 'Лимон — 0.5 шт.', 'Оливковое масло — 1 ст. л.', 'Прованские травы, соль'],
+            steps: 'Сбрызните рыбу лимонным соком и маслом, натрите солью и травами. Запекайте в фольге при 180°C около 18–20 минут.'
         },
         {
-            id: 6,
-            cat: 'dinner',
-            catName: '🥗 Ужин',
-            title: 'Тёплый салат с куриной печенью и грушей',
-            time: '20 мин',
-            ingredients: ['Куриная печень — 250 г', 'Листья салата — 1 пучок', 'Сладкая груша — 1 шт.', 'Мёд и горчица — по 1 ч. л.', 'Оливковое масло'],
-            steps: 'Быстро обжарь печень до готовности. Выложи на листья салата дольки груши и тёплую печень, полей заправкой из масла, мёда и зернистой горчицы.'
+            id: 6, cat: 'dinner', catName: '🥗 Ужин', title: 'Тёплый салат с курицей и авокадо', time: '15 мин',
+            ingredients: ['Куриная грудка — 200 г', 'Авокадо — 1 шт.', 'Помидоры черри — 150 г', 'Листья салата', 'Оливковое масло и лимон'],
+            steps: 'Обжарьте нарезанную грудку 6–7 минут. Соедините с листьями салата, половинками черри и ломтиками авокадо, заправьте маслом с лимонным соком.'
         }
     ];
 
-    const hairStyles = [
+    const defaultHairstyles = [
         {
-            id: 101,
-            brand: 'BaByliss',
-            tool: 'Плойка BaByliss Pro (диаметр 25–32 мм или конусная)',
-            title: 'Голливудская волна',
-            temp: '180–190 °C (для тонких волос 160 °C)',
-            steps: '1. Нанеси термозащиту и раздели волосы на горизонтальные проборы.\n2. Накручивай пряди шириной 2–3 см в одном направлении (от лица), держа плойку горизонтально.\n3. Дай локонам полностью остыть, затем аккуратно прочеши гребнем с редкими зубьями и сбрызни лёгким лаком.'
+            id: 101, brand: 'BaByliss', title: 'Голливудские мягкие волны', tool: 'Плойка BaByliss Pro / Автоматический стайлер Curl Secret', temp: '180–190°C',
+            steps: '1. Нанесите термозащиту и разделите волосы на пряди по 2–3 см.\n2. Накручивайте все пряди в одном направлении (от лица) на 8–10 секунд.\n3. Дайте локонам полностью остыть и аккуратно прочешите гребнем с редкими зубьями.'
         },
         {
-            id: 102,
-            brand: 'BaByliss',
-            tool: 'Тройная плойка-волна BaByliss Pro',
-            title: 'Пляжные локоны (Beach Waves)',
-            temp: '170–180 °C',
-            steps: '1. Выдели сухую прядь и зажми её у корней на 4–5 секунд.\n2. Переставь плойку ниже по пряди, попадая в последний изгиб волны, чтобы рисунок был плавным.\n3. В конце взбей волосы руками у корней для прикорневого объёма.'
+            id: 102, brand: 'BaByliss', title: 'Лёгкие пляжные локоны (Beach Waves)', tool: 'Тройная плойка-волна BaByliss / Конусная плойка', temp: '170–185°C',
+            steps: '1. Сделайте боковой пробор.\n2. Проработайте пряди от середины длины, оставляя кончики прямыми на 2 см для естественного эффекта.\n3. Взбейте причёску пальцами и закрепите лёгким спреем.'
         },
         {
-            id: 103,
-            brand: 'Dewal',
-            tool: 'Плойка-гофре Dewal (узкие или средние пластины)',
-            title: 'Стойкий прикорневой объём на 2 дня',
-            temp: '160–180 °C',
-            steps: '1. Отдели верхний слой волос (макушку), чтобы скрыть гофре.\n2. Пройдись щипцами-гофре только у самых корней (отступая 1 см от кожи головы) по 2–3 секунды.\n3. Накрой верхними гладкими прядями — причёска будет выглядеть пышной и естественной.'
+            id: 103, brand: 'Dewal', title: 'Прикорневой объём + гладкие концы', tool: 'Щипцы-гофре Dewal + Выпрямитель Dewal', temp: '170°C',
+            steps: '1. Отделите верхнюю тонкую прядь для маскировки.\n2. Пройдитесь мини-гофре Dewal у самых корней на нижних прядях (2–3 секунды на зажим).\n3. Верхние пряди слегка подкрутите внутрь утюжком.'
         },
         {
-            id: 104,
-            brand: 'Dewal',
-            tool: 'Керамико-турмалиновая плойка Dewal (19–25 мм)',
-            title: 'Упругие романтичные кудри',
-            temp: '170–185 °C',
-            steps: '1. Держи плойку вертикально носиком вниз.\n2. Накручивай тонкие пряди жгутиком, оставляя кончик 1.5 см свободным для современного эффекта.\n3. Разбери кудри пальцами с каплей масла для блеска.'
+            id: 104, brand: 'Dewal', title: 'Упругие романтичные кудри', tool: 'Конусная плойка Dewal Titanium', temp: '180°C',
+            steps: '1. Накручивайте тонкие пряди жгутиками вокруг конуса от широкого основания к узкому краю.\n2. Удерживайте 6–8 секунд.\n3. Не расчёсывайте щёткой — просто разделите кудри пальцами с каплей масла для блеска.'
         },
         {
-            id: 105,
-            brand: 'Remington',
-            tool: 'Плойка Remington PROluxe / Keratin Protect (32 мм)',
-            title: 'Лёгкий дневной объём и подкрученные концы',
-            temp: '170 °C (режим PRO+ для бережной укладки)',
-            steps: '1. Раздели волосы на 4 крупные секции.\n2. Подкрути только нижнюю треть длины по направлению от лица, задерживая на 5 секунд.\n3. Накрути пряди у лица назад — получится свежая укладка как из салона за 10 минут.'
+            id: 105, brand: 'Remington', title: 'Гладкий шёлковый каскад', tool: 'Выпрямитель Remington Silk / Keratin Protect', temp: '185°C',
+            steps: '1. Нанесите разглаживающую сыворотку с термозащитой.\n2. Проводите выпрямителем Remington медленно от корней к концам, слегка подворачивая кисть внутрь на кончиках.\n3. Зафиксируйте блеск-спреем.'
         },
         {
-            id: 106,
-            brand: 'Remington',
-            tool: 'Автоматическая или конусная плойка Remington',
-            title: 'Небрежные текстурные локоны',
-            temp: '180 °C',
-            steps: '1. Чередуй направление накрутки: одну прядь крути от лица, следующую — к лицу.\n2. После остывания наклони голову вниз и встряхни волосы.\n3. Зафиксируй сухим текстурирующим спреем или лёгким лаком.'
+            id: 106, brand: 'Remington', title: 'Объёмная укладка с подкрученными концами', tool: 'Фен-щётка Remington (вращающаяся насадка)', temp: 'Средний нагрев',
+            steps: '1. Подсушите волосы на 80%.\n2. Накручивайте широкие пряди на вращающуюся щётку Remington от корней вверх для объёма.\n3. В конце переключите на холодный обдув на 5 секунд для стойкости.'
         }
     ];
 
-    let state = JSON.parse(localStorage.getItem('momAppStateGlass')) || {
-        compliments: defaultCompliments,
-        openedIndices: [],
-        recipes: defaultRecipes,
-        favRecipes: [],
-        favHair: []
+    let compliments = JSON.parse(localStorage.getItem('mom_compliments')) || [...defaultCompliments];
+    let openedIndices = JSON.parse(localStorage.getItem('mom_opened')) || [];
+    let recipes = JSON.parse(localStorage.getItem('mom_recipes')) || [...defaultRecipes];
+    let favRecipes = JSON.parse(localStorage.getItem('mom_fav_recipes')) || [];
+    let favHair = JSON.parse(localStorage.getItem('mom_fav_hair')) || [];
+    let notebookEntries = JSON.parse(localStorage.getItem('unified_notebook')) || [];
+    let lawyerContacts = JSON.parse(localStorage.getItem('lawyer_contacts')) || {
+        fio: 'Иванов Иван Иванович',
+        reg: '№ 23/1234',
+        chamber: 'Адвокатская палата Краснодарского края',
+        phone: '+7 (900) 000-00-00',
+        email: 'advocate@example.ru',
+        office: 'г. Краснодар / ст. Саратовская, ул. Центральная, д. 1',
+        hours: 'Пн–Пт: 09:00 – 18:00'
     };
 
-    function saveState() {
-        localStorage.setItem('momAppStateGlass', JSON.stringify(state));
-    }
+    let currentRecipeFilter = 'all';
+    let currentHairFilter = 'all';
 
-    function switchPage(pageId, subtitle, btn) {
+    function switchPage(pageId, subtitle, btnEl) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById('page-' + pageId).classList.add('active');
+        if (subtitle) document.getElementById('header-subtitle').textContent = subtitle;
 
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        btn.classList.add('active');
-
-        document.getElementById('header-subtitle').textContent = subtitle;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (btnEl) {
+            btnEl.classList.add('active');
+        } else {
+            const autoNav = document.getElementById('nav-' + pageId);
+            if (autoNav) autoNav.classList.add('active');
+        }
     }
 
     function updateJarStats() {
-        document.getElementById('jar-stats').textContent =
-            `Открыто записок: ${state.openedIndices.length} из ${state.compliments.length}`;
+        document.getElementById('jar-stats').textContent = `Открыто записок: ${openedIndices.length} из ${compliments.length}`;
     }
 
     function pullCompliment() {
-        if (state.openedIndices.length >= state.compliments.length) {
-            state.openedIndices = [];
+        let available = compliments.map((_, i) => i).filter(i => !openedIndices.includes(i));
+        if (available.length === 0) {
+            openedIndices = [];
+            available = compliments.map((_, i) => i);
         }
-
-        let available = [];
-        for (let i = 0; i < state.compliments.length; i++) {
-            if (!state.openedIndices.includes(i)) available.push(i);
-        }
-
         const randIdx = available[Math.floor(Math.random() * available.length)];
-        state.openedIndices.push(randIdx);
-        saveState();
+        openedIndices.push(randIdx);
+        localStorage.setItem('mom_opened', JSON.stringify(openedIndices));
 
         const box = document.getElementById('compliment-display');
         box.style.opacity = 0;
         setTimeout(() => {
-            box.textContent = state.compliments[randIdx];
+            box.textContent = compliments[randIdx];
             box.style.opacity = 1;
+            speakText(compliments[randIdx]);
         }, 160);
-
         updateJarStats();
     }
 
@@ -719,149 +754,492 @@
         const input = document.getElementById('new-compliment-input');
         const text = input.value.trim();
         if (!text) return;
-
-        state.compliments.push(text);
-        saveState();
+        compliments.push(text);
+        localStorage.setItem('mom_compliments', JSON.stringify(compliments));
         input.value = '';
         updateJarStats();
-        alert('Записка добавлена в баночку! ❤️');
+        showToast('💖 Добавлено', 'Ваша записка бережно сохранена в баночку!');
     }
-
-    let currentRecipeFilter = 'all';
-
     function renderRecipes() {
         const container = document.getElementById('recipes-container');
         container.innerHTML = '';
-
-        const filtered = state.recipes.filter(r => {
+        const filtered = recipes.filter(r => {
             if (currentRecipeFilter === 'all') return true;
-            if (currentRecipeFilter === 'fav') return state.favRecipes.includes(r.id);
+            if (currentRecipeFilter === 'fav') return favRecipes.includes(r.id);
             return r.cat === currentRecipeFilter;
         });
 
         if (filtered.length === 0) {
-            container.innerHTML = '<div class="card" style="text-align:center; color:rgba(255,255,255,0.8)">В этой категории пока пусто</div>';
+            container.innerHTML = '<div class="card"><p>В этом разделе пока нет рецептов.</p></div>';
             return;
         }
 
         filtered.forEach(r => {
-            const isFav = state.favRecipes.includes(r.id);
-            const ingList = r.ingredients.map(i => `<li>${i}</li>`).join('');
-            container.innerHTML += `
-                <div class="card">
-                    <button class="fav-btn" onclick="toggleFavRecipe(${r.id})">${isFav ? '❤️' : '🤍'}</button>
-                    <span class="tag">${r.catName}</span>
-                    <h3>${r.title}</h3>
-                    <div class="recipe-meta">⏱ Время: ${r.time}</div>
-                    <strong style="font-size:14px;">Ингредиенты:</strong>
-                    <ul class="recipe-list">${ingList}</ul>
-                    <div class="step-text"><strong>Приготовление:</strong><br>${r.steps}</div>
-                </div>
+            const isFav = favRecipes.includes(r.id);
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <button class="fav-btn" onclick="toggleFavRecipe(${r.id})">${isFav ? '❤️' : '🤍'}</button>
+                <span class="tag">${r.catName} • ⏱ ${r.time}</span>
+                <h3>${r.title}</h3>
+                <ul class="recipe-list">${r.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
+                <div class="step-text">${r.steps}</div>
             `;
+            container.appendChild(card);
         });
     }
 
     function filterRecipes(cat, btn) {
         currentRecipeFilter = cat;
         document.querySelectorAll('#recipe-filters .chip').forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
+        if (btn) btn.classList.add('active');
         renderRecipes();
     }
 
     function toggleFavRecipe(id) {
-        if (state.favRecipes.includes(id)) {
-            state.favRecipes = state.favRecipes.filter(item => item !== id);
-        } else {
-            state.favRecipes.push(id);
-        }
-        saveState();
+        favRecipes = favRecipes.includes(id) ? favRecipes.filter(x => x !== id) : [...favRecipes, id];
+        localStorage.setItem('mom_fav_recipes', JSON.stringify(favRecipes));
         renderRecipes();
     }
 
     function addRecipe() {
         const cat = document.getElementById('rec-cat').value;
-        const catMap = { breakfast: '🍳 Завтрак', lunch: '🍲 Обед', dinner: '🥗 Ужин' };
+        const catNames = { breakfast: '🍳 Завтрак', lunch: '🍲 Обед', dinner: '🥗 Ужин' };
         const title = document.getElementById('rec-title').value.trim();
         const time = document.getElementById('rec-time').value.trim() || '30 мин';
         const ingRaw = document.getElementById('rec-ingredients').value.trim();
         const steps = document.getElementById('rec-steps').value.trim();
 
-        if (!title || !ingRaw || !steps) {
-            alert('Заполни название, ингредиенты и способ приготовления');
-            return;
-        }
-
-        state.recipes.unshift({
+        if (!title || !steps) return alert('Укажите название и способ приготовления');
+        recipes.unshift({
             id: Date.now(),
             cat,
-            catName: catMap[cat],
+            catName: catNames[cat],
             title,
             time,
-            ingredients: ingRaw.split(',').map(s => s.trim()),
+            ingredients: ingRaw ? ingRaw.split(',').map(s => s.trim()) : ['По вкусу'],
             steps
         });
-
-        saveState();
+        localStorage.setItem('mom_recipes', JSON.stringify(recipes));
         document.getElementById('rec-title').value = '';
         document.getElementById('rec-time').value = '';
         document.getElementById('rec-ingredients').value = '';
         document.getElementById('rec-steps').value = '';
         renderRecipes();
-        alert('Рецепт сохранён!');
+        showToast('🍽️ Рецепт сохранён', `Блюдо «${title}» добавлено в книгу!`);
     }
-
-    let currentHairFilter = 'all';
 
     function renderHair() {
         const container = document.getElementById('hair-container');
         container.innerHTML = '';
-
-        const filtered = hairStyles.filter(h => {
+        const filtered = defaultHairstyles.filter(h => {
             if (currentHairFilter === 'all') return true;
-            if (currentHairFilter === 'fav') return state.favHair.includes(h.id);
+            if (currentHairFilter === 'fav') return favHair.includes(h.id);
             return h.brand === currentHairFilter;
         });
 
-        if (filtered.length === 0) {
-            container.innerHTML = '<div class="card" style="text-align:center; color:rgba(255,255,255,0.8)">Нет сохранённых причёсок</div>';
-            return;
-        }
-
         filtered.forEach(h => {
-            const isFav = state.favHair.includes(h.id);
-            container.innerHTML += `
-                <div class="card">
-                    <button class="fav-btn" onclick="toggleFavHair(${h.id})">${isFav ? '❤️' : '🤍'}</button>
-                    <span class="tag">${h.brand}</span>
-                    <h3>${h.title}</h3>
-                    <div class="recipe-meta">🔌 ${h.tool}<br>🌡 Температура: ${h.temp}</div>
-                    <div class="step-text">${h.steps}</div>
-                </div>
+            const isFav = favHair.includes(h.id);
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <button class="fav-btn" onclick="toggleFavHair(${h.id})">${isFav ? '❤️' : '🤍'}</button>
+                <span class="tag">${h.brand} • 🌡 ${h.temp}</span>
+                <h3>${h.title}</h3>
+                <div class="recipe-meta">Инструмент: ${h.tool}</div>
+                <div class="step-text">${h.steps}</div>
             `;
+            container.appendChild(card);
         });
     }
 
     function filterHair(brand, btn) {
         currentHairFilter = brand;
         document.querySelectorAll('#hair-filters .chip').forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
+        if (btn) btn.classList.add('active');
         renderHair();
     }
 
     function toggleFavHair(id) {
-        if (state.favHair.includes(id)) {
-            state.favHair = state.favHair.filter(item => item !== id);
-        } else {
-            state.favHair.push(id);
-        }
-        saveState();
+        favHair = favHair.includes(id) ? favHair.filter(x => x !== id) : [...favHair, id];
+        localStorage.setItem('mom_fav_hair', JSON.stringify(favHair));
         renderHair();
+    }
+
+    function openLawyerModule(modName, tileEl) {
+        document.querySelectorAll('.lawyer-submod').forEach(el => el.style.display = 'none');
+        document.getElementById('submod-' + modName).style.display = 'block';
+
+        document.querySelectorAll('.module-tile').forEach(t => t.classList.remove('active-mod'));
+        if (tileEl) {
+            tileEl.classList.add('active-mod');
+        } else {
+            const btn = document.getElementById('mod-btn-' + modName);
+            if (btn) btn.classList.add('active-mod');
+        }
+    }
+
+    function generateOrder() {
+        const num = document.getElementById('ord-num').value || '№ ______';
+        const date = document.getElementById('ord-date').value || new Date().toLocaleDateString('ru-RU');
+        const adv = document.getElementById('ord-advocate').value || `${lawyerContacts.fio} (${lawyerContacts.reg})`;
+        const bureau = document.getElementById('ord-bureau').value || lawyerContacts.chamber;
+        const client = document.getElementById('ord-client').value || '[ФИО доверителя]';
+        const organ = document.getElementById('ord-organ').value || '[Наименование суда / органа]';
+        const basis = document.getElementById('ord-basis').value || 'Соглашение об оказании юридической помощи';
+
+        const text = `ОРДЕР ${num}
+от «${date}»
+
+Выдан адвокату: ${adv}
+Адвокатское образование: ${bureau}
+Поручается: защита / представление интересов ${client}
+В органе / суде: ${organ}
+Основание выдачи ордера: ${basis}
+
+Ордер выдан в соответствии со ст. 6 Федерального закона от 31.05.2002 № 63-ФЗ «Об адвокатской деятельности и адвокатуре в Российской Федерации».
+
+Адвокат: _________________ / ${lawyerContacts.fio} /
+Руководитель адвокатского образования: _________________ (М.П.)`;
+
+        const out = document.getElementById('order-output');
+        out.textContent = text;
+        out.style.display = 'block';
+        document.getElementById('copy-order-btn').style.display = 'block';
+    }
+
+    function generateRequest() {
+        const to = document.getElementById('req-to').value || '[Наименование организации / органа]';
+        const addr = document.getElementById('req-address').value || '[Адрес получателя]';
+        const adv = document.getElementById('req-advocate').value || `${lawyerContacts.fio}, реестровый ${lawyerContacts.reg}, тел. ${lawyerContacts.phone}`;
+        const client = document.getElementById('req-client').value || '[ФИО доверителя]';
+        const info = document.getElementById('req-info').value || '[Указать перечень запрашиваемых сведений]';
+        const today = new Date().toLocaleDateString('ru-RU');
+
+        const text = `В ${to}
+Адрес: ${addr}
+
+От адвоката: ${adv}
+Адрес для ответа: ${lawyerContacts.office}
+E-mail: ${lawyerContacts.email}
+
+АДВОКАТСКИЙ ЗАПРОС
+от ${today}
+
+На основании пп. 1 п. 3 ст. 6, ст. 6.1 Федерального закона от 31.05.2002 № 63-ФЗ «Об адвокатской деятельности и адвокатуре в Российской Федерации», в целях оказания квалифицированной юридической помощи доверителю (${client}), прошу предоставить следующие сведения (документы):
+
+${info}
+
+Напоминаю, что в соответствии с п. 2 ст. 6.1 ФЗ № 63-ФЗ ответ на адвокатский запрос должен быть дан в письменной форме в тридцатидневный срок со дня его получения. Неправомерный отказ в предоставлении сведений влечёт ответственность по ст. 5.39 КоАП РФ.
+
+Приложение: копия ордера адвоката.
+
+Адвокат: _________________ / ${lawyerContacts.fio} /`;
+
+        const out = document.getElementById('request-output');
+        out.textContent = text;
+        out.style.display = 'block';
+        document.getElementById('copy-request-btn').style.display = 'block';
+    }
+
+    function generateClaim() {
+        const court = document.getElementById('cl-court').value || '[Наименование суда]';
+        const pl = document.getElementById('cl-plaintiff').value || '[ФИО Истца, адрес, контакты]';
+        const def = document.getElementById('cl-defendant').value || '[ФИО / Наименование Ответчика, адрес]';
+        const price = document.getElementById('cl-price').value || 'не подлежит оценке';
+        const essence = document.getElementById('cl-essence').value || '[Изложение обстоятельств дела и правовое обоснование]';
+
+        const text = `В ${court}
+
+Истец: ${pl}
+Представитель Истца: адвокат ${lawyerContacts.fio} (${lawyerContacts.reg})
+Адрес: ${lawyerContacts.office}, тел. ${lawyerContacts.phone}
+
+Ответчик: ${def}
+Цена иска: ${price}
+
+ИСКОВОЕ ЗАЯВЛЕНИЕ
+
+${essence}
+
+На основании изложенного, руководствуясь ст. 131–132 ГПК РФ,
+
+ПРОШУ СУД:
+1. Удовлетворить исковые требования в полном объёме.
+2. Взыскать с Ответчика судебные расходы в пользу Истца.
+
+Приложения:
+1. Копия искового заявления для Ответчика.
+2. Документ об уплате государственной пошлины.
+3. Ордер адвоката и доверенность представителя.
+4. Документы, подтверждающие обстоятельства иска.
+
+Дата: ${new Date().toLocaleDateString('ru-RU')}
+Представитель Истца (адвокат): _________________ / ${lawyerContacts.fio} /`;
+
+        const out = document.getElementById('claim-output');
+        out.textContent = text;
+        out.style.display = 'block';
+        document.getElementById('copy-claim-btn').style.display = 'block';
+    }
+
+    function loadLawyerContactsUI() {
+        document.getElementById('cnt-fio').value = lawyerContacts.fio;
+        document.getElementById('cnt-reg').value = lawyerContacts.reg;
+        document.getElementById('cnt-chamber').value = lawyerContacts.chamber;
+        document.getElementById('cnt-phone').value = lawyerContacts.phone;
+    /* ==================== ЗАПИСНАЯ КНИЖКА И УВЕДОМЛЕНИЯ ==================== */
+    function requestDesktopNotifications() {
+        if (!('Notification' in window)) {
+            return showToast('⚠️ Уведомления', 'Браузер не поддерживает системные уведомления, сработают звуковые внутри сайта.');
+        }
+        Notification.requestPermission().then(perm => {
+            if (perm === 'granted') {
+                document.getElementById('notif-perm-btn').textContent = '✅ Уведомления рабочего стола включены';
+                new Notification('Уведомления активированы! 🔔', { body: 'Теперь вы не пропустите ни одну встречу.' });
+            } else {
+                showToast('⚠️ Доступ запрещён', 'Разрешите уведомления в настройках браузера.');
+            }
+        });
+    }
+
+    function addNotebookEntry(customObj) {
+        const title = customObj ? customObj.title : document.getElementById('nb-title').value.trim();
+        const date = customObj ? customObj.date : document.getElementById('nb-date').value;
+        const time = customObj ? customObj.time : document.getElementById('nb-time').value;
+        const phone = customObj ? customObj.phone : document.getElementById('nb-phone').value.trim();
+        const note = customObj ? customObj.note : document.getElementById('nb-note').value.trim();
+
+        if (!title) return alert('Введите название события или встречи');
+        if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+
+        const todayStr = new Date().toISOString().split('T')[0];
+        const entry = { id: Date.now(), title, date: date || todayStr, time: time || '', phone, note, notified: false };
+        notebookEntries.unshift(entry);
+        notebookEntries.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+        localStorage.setItem('unified_notebook', JSON.stringify(notebookEntries));
+
+        if (!customObj) {
+            document.getElementById('nb-title').value = '';
+            document.getElementById('nb-date').value = '';
+            document.getElementById('nb-time').value = '';
+            document.getElementById('nb-phone').value = '';
+            document.getElementById('nb-note').value = '';
+        }
+        renderNotebook();
+        showToast('⏰ Запись добавлена', '«' + title + '» (' + entry.date + ' ' + entry.time + ')');
+    }
+
+    function deleteNotebookEntry(id) {
+        notebookEntries = notebookEntries.filter(n => n.id !== id);
+        localStorage.setItem('unified_notebook', JSON.stringify(notebookEntries));
+        renderNotebook();
+    }
+
+    function renderNotebook() {
+        const list = document.getElementById('notebook-list');
+        list.innerHTML = '';
+        if (notebookEntries.length === 0) {
+            list.innerHTML = '<p style="font-size:13px; color:var(--text-soft);">Пока нет запланированных встреч или номеров.</p>';
+            return;
+        }
+        notebookEntries.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'note-item' + (item.notified ? ' notified' : '');
+            let badges = '<span class="note-badge">📅 ' + item.date + '</span>';
+            if (item.time) badges += '<span class="note-badge">⏰ ' + item.time + '</span>';
+            if (item.phone) badges += '<a href="tel:' + item.phone + '" class="note-badge" style="color:#fff; text-decoration:none;">📞 ' + item.phone + '</a>';
+            div.innerHTML = '<div><div>' + badges + '</div><div style="font-weight:700; font-size:15px; margin:4px 0;">' + item.title + '</div>' + (item.note ? '<div style="font-size:13px; color:var(--text-soft);">' + item.note + '</div>' : '') + '</div><button class="btn btn-outline btn-sm" style="margin:0; padding:6px 10px;" onclick="deleteNotebookEntry(' + item.id + ')">✕</button>';
+            list.appendChild(div);
+        });
+    }
+
+    setInterval(() => {
+        const now = new Date();
+        const curDate = now.toISOString().split('T')[0];
+        const curTime = now.toTimeString().slice(0, 5);
+        let updated = false;
+        notebookEntries.forEach(item => {
+            if (!item.notified && item.date === curDate && item.time && item.time <= curTime) {
+                item.notified = true;
+                updated = true;
+                triggerMeetingAlert(item);
+            }
+        });
+        if (updated) {
+            localStorage.setItem('unified_notebook', JSON.stringify(notebookEntries));
+            renderNotebook();
+        }
+    }, 10000);
+
+    function triggerMeetingAlert(item) {
+        const msg = item.title + (item.phone ? ' | Тел: ' + item.phone : '') + (item.note ? ' — ' + item.note : '');
+        showToast('🔔 Напоминание о встрече!', msg);
+        speakText('Напоминание: ' + item.title);
+        playBellSound();
+        if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('🔔 Встреча / Событие: ' + item.title, { body: msg });
+        }
+    }
+
+    function playBellSound() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(587.33, ctx.currentTime + 0.4);
+            gain.gain.setValueAtTime(0.25, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.5);
+        } catch (e) {}
+    }
+
+    function showToast(title, body) {
+        document.getElementById('toast-title').textContent = title;
+        document.getElementById('toast-body').textContent = body;
+        document.getElementById('inapp-toast').classList.add('show');
+    }
+
+    function closeToast() {
+        document.getElementById('inapp-toast').classList.remove('show');
+    }
+    /* ==================== ГОЛОСОВОЙ ПОМОЩНИК (PUSH-TO-TALK) ==================== */
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isHolding = false;
+    let recognizedTranscript = '';
+    const pttBtn = document.getElementById('ptt-button');
+    const voiceBubble = document.getElementById('voice-bubble');
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ru-RU';
+        utter.rate = 1.04;
+        window.speechSynthesis.speak(utter);
+    }
+
+    if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = 'ru-RU';
+        recognition.interimResults = true;
+        recognition.continuous = true;
+        recognition.onresult = (event) => {
+            let text = '';
+            for (let i = 0; i < event.results.length; i++) text += event.results[i][0].transcript;
+            recognizedTranscript = text.trim();
+            if (recognizedTranscript) voiceBubble.textContent = '🗣️ «' + recognizedTranscript + '»';
+        };
+        recognition.onerror = (e) => { voiceBubble.textContent = '⚠️ Ошибка микрофона: ' + e.error; };
+        recognition.onend = () => {
+            if (!isHolding && recognizedTranscript) {
+                executeVoiceCommand(recognizedTranscript);
+                recognizedTranscript = '';
+            }
+        };
+    }
+
+    function startListening(e) {
+        if (e) e.preventDefault();
+        if (isHolding) return;
+        isHolding = true;
+        recognizedTranscript = '';
+        pttBtn.classList.add('listening');
+        voiceBubble.classList.add('show');
+        if (!recognition) { voiceBubble.textContent = '⚠️ Голос не поддерживается этим браузером'; return; }
+        voiceBubble.textContent = '🎙️ Слушаю... (отпустите для выполнения)';
+        try { recognition.start(); } catch (err) {}
+    }
+
+    function stopListening(e) {
+        if (e) e.preventDefault();
+        if (!isHolding) return;
+        isHolding = false;
+        pttBtn.classList.remove('listening');
+        if (recognition) { try { recognition.stop(); } catch (err) {} }
+        setTimeout(() => { if (!isHolding) voiceBubble.classList.remove('show'); }, 3500);
+    }
+
+    pttBtn.addEventListener('mousedown', startListening);
+    window.addEventListener('mouseup', stopListening);
+    pttBtn.addEventListener('touchstart', startListening, { passive: false });
+    window.addEventListener('touchend', stopListening);
+    window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) startListening(e);
+    });
+    window.addEventListener('keyup', (e) => { if (e.code === 'Space' && isHolding) stopListening(e); });
+
+    function executeVoiceCommand(rawCmd) {
+        const cmd = rawCmd.toLowerCase();
+        voiceBubble.classList.add('show');
+        voiceBubble.textContent = '✅ Выполняю: «' + rawCmd + '»';
+
+        if (cmd.includes('комплимент') || cmd.includes('баночк') || cmd.includes('записк')) {
+            switchPage('jar', 'Баночка комплиментов 💖');
+            pullCompliment();
+        } else if (cmd.includes('рецепт') || cmd.includes('завтрак') || cmd.includes('обед') || cmd.includes('ужин') || cmd.includes('еда')) {
+            switchPage('recipes', 'Вкусные рецепты 🍽️');
+            if (cmd.includes('завтрак')) filterRecipes('breakfast');
+            else if (cmd.includes('обед')) filterRecipes('lunch');
+            else if (cmd.includes('ужин')) filterRecipes('dinner');
+            else filterRecipes('all');
+            speakText('Открываю рецепты');
+        } else if (cmd.includes('причёск') || cmd.includes('прическ') || cmd.includes('укладк') || cmd.includes('плойк')) {
+            switchPage('hair', 'Идеи причёсок 💇‍♀️');
+            if (cmd.includes('бэбилис') || cmd.includes('babyliss')) filterHair('BaByliss');
+            else if (cmd.includes('девал') || cmd.includes('dewal')) filterHair('Dewal');
+            else if (cmd.includes('ремингтон') || cmd.includes('remington')) filterHair('Remington');
+            speakText('Открываю идеи причёсок');
+        } else if (cmd.includes('ордер')) {
+            switchPage('lawyer', 'Адвокатские модули ⚖️');
+            openLawyerModule('order');
+            speakText('Открываю модуль ордера адвоката');
+        } else if (cmd.includes('запрос')) {
+            switchPage('lawyer', 'Адвокатские модули ⚖️');
+            openLawyerModule('request');
+            speakText('Открываю адвокатский запрос');
+        } else if (cmd.includes('иск')) {
+            switchPage('lawyer', 'Адвокатские модули ⚖️');
+            openLawyerModule('claim');
+            speakText('Открываю шаблон искового заявления');
+        } else if (cmd.includes('контакт') || cmd.includes('адвокат')) {
+            switchPage('lawyer', 'Адвокатские модули ⚖️');
+            openLawyerModule('contacts');
+            speakText('Открываю адвокатские модули и контакты');
+        } else if (cmd.includes('запис') || cmd.includes('встреч') || cmd.includes('напомн') || cmd.includes('книжк')) {
+            switchPage('notebook', 'Записная книжка 📒');
+            const cleanNote = rawCmd.replace(/^(запиши|напомни|встреча)\s*/i, '').trim();
+            if (cleanNote && (cmd.startsWith('запиши') || cmd.startsWith('напомни'))) {
+                addNotebookEntry({ title: cleanNote, date: new Date().toISOString().split('T')[0], time: '', phone: '', note: 'Добавлено голосом' });
+                speakText('Записала: ' + cleanNote);
+            } else {
+                speakText('Открываю записную книжку');
+            }
+        } else if (cmd.includes('время') || cmd.includes('который час')) {
+            const t = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            speakText('Сейчас ' + t);
+            showToast('🕒 Текущее время', t);
+        } else {
+            speakText('Команда принята: ' + rawCmd);
+            showToast('🎙️ Голосовая команда', 'Распознано: «' + rawCmd + '»');
+        }
     }
 
     updateJarStats();
     renderRecipes();
     renderHair();
+    loadLawyerContactsUI();
+    renderNotebook();
+    if ('Notification' in window && Notification.permission === 'granted') {
+        document.getElementById('notif-perm-btn').textContent = '✅ Уведомления рабочего стола включены';
+    }
 </script>
-
 </body>
 </html>
+
