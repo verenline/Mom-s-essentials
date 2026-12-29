@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для любимой мамы ❤️</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.16);
+            --glass-bg-strong: rgba(255, 255, 255, 0.24);
+            --glass-border: rgba(255, 255, 255, 0.45);
+            --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0.03) 100%);
+            --text: #ffffff;
+            --text-soft: rgba(255, 255, 255, 0.85);
+            --accent-pink: #ff6ec4;
+            --accent-purple: #7873f5;
+            --shadow: 0 12px 32px rgba(45, 12, 78, 0.35);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2d0b4e 0%, #6b1d7a 35%, #b8297b 70%, #e64980 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            padding-bottom: 95px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Декоративные световые блики на фоне для усиления эффекта стекла */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(255, 182, 225, 0.65), transparent 70%);
+            top: -60px;
+            left: -60px;
+        }
+
+        body::after {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(168, 120, 255, 0.55), transparent 70%);
+            bottom: 40px;
+            right: -80px;
+        }
+
+        /* Шапка */
+        header {
+            position: relative;
+            z-index: 1;
+            background: var(--glass-shine);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1.5px solid var(--glass-border);
+            padding: 24px 20px 26px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            text-align: center;
+            box-shadow: var(--shadow), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(74, 14, 92, 0.35);
+        }
+
+        header p {
+            font-size: 14px;
+            color: var(--text-soft);
+        }
+
+        /* Контейнер страниц */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 18px 16px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Стеклянные карточки с белым блеском */
+        .card {
+            position: relative;
+            background: var(--glass-shine);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow), inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
+            overflow: hidden;
+        }
+
+        /* Белый глянцевый блик сверху карточки */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -10%;
+            width: 120%;
+            height: 45%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #ffffff;
+            text-shadow: 0 1px 6px rgba(80, 15, 95, 0.35);
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        /* Банка комплиментов */
+        .jar-wrapper {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .jar-visual {
+            width: 154px;
+            height: 184px;
+            margin: 18px auto 22px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.45) 0%, rgba(255,182,230,0.22) 55%, rgba(162,110,255,0.28) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            border-radius: 28px 28px 44px 44px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 14px 30px rgba(45, 10, 75, 0.35),
+                        inset 0 4px 12px rgba(255, 255, 255, 0.8),
+                        inset 0 -14px 24px rgba(255, 110, 196, 0.35);
+        }
+
+        /* Крышка банки */
+        .jar-visual::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            width: 104px;
+            height: 15px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,190,235,0.9), rgba(255,255,255,0.7));
+            border: 1.5px solid rgba(255,255,255,0.9);
+            border-radius: 9px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Вертикальный белый блик на стекле банки */
+        .jar-visual::after {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 16px;
+            width: 14px;
+            height: 115px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.1));
+            border-radius: 10px;
+            transform: rotate(-4deg);
+        }
+
+        .jar-visual:active {
+            transform: scale(0.94) rotate(-3deg);
+        }
+
+        .compliment-box {
+            min-height: 94px;
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.45;
+            color: #ffffff;
+            margin-bottom: 16px;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.45);
+            transition: opacity 0.2s ease;
+        }
+
+        .btn {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 110, 196, 0.85) 0%, rgba(142, 84, 233, 0.85) 100%);
+            color: white;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            padding: 14px 22px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(70, 15, 110, 0.35), inset 0 1.5px 1px rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-25deg);
+            animation: shineSweep 4s infinite;
+        }
+
+        @keyframes shineSweep {
+            0% { left: -75%; }
+            25% { left: 125%; }
+            100% { left: 125%; }
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            margin-top: 8px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-outline::after {
+            display: none;
+        }
+
+        .stats-text {
+            font-size: 13px;
+            color: var(--text-soft);
+            margin-top: 12px;
+        }
+
+        /* Фильтры */
+        .chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .chips::-webkit-scrollbar { display: none; }
+
+        .chip {
+            padding: 9px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.45);
+        }
+
+        .chip.active {
+            background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,225,245,0.85));
+            color: #6b1d7a;
+            border-color: #ffffff;
+            box-shadow: 0 4px 14px rgba(255, 255, 255, 0.35);
+        }
+
+        /* Рецепты и причёски */
+        .tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .recipe-meta {
+            font-size: 13px;
+            color: var(--text-soft);
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+
+        .recipe-list {
+            padding-left: 18px;
+            margin: 8px 0 12px;
+            font-size: 14px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.94);
+        }
+
+        .step-text {
+            font-size: 14px;
+            line-height: 1.55;
+            color: #ffffff;
+            background: rgba(45, 11, 78, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 12px 14px;
+            border-radius: 14px;
+            white-space: pre-line;
+        }
+
+        /* Поля ввода */
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            outline: none;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        select option {
+            background: #5a1869;
+            color: #ffffff;
+        }
+
+        .fav-btn {
+            float: right;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        /* Нижняя стеклянная навигация */
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(58, 16, 86, 0.55);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 6px 15px;
+            border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 -8px 28px rgba(25, 5, 45, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            border-top-left-radius: 26px;
+            border-top-right-radius: 26px;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            gap: 4px;
+            flex: 1;
+            transition: 0.2s;
+        }
+
+        .nav-item span.icon {
+            font-size: 22px;
+            padding: 4px 14px;
+            border-radius: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-item.active {
+            color: #ffffff;
+        }
+
+        .nav-item.active span.icon {
+            background: rgba(255, 255, 255, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Уютный уголок для мамы ❤️</h1>
+    <p id="header-subtitle">Тёплые слова каждый день</p>
+</header>
+
+<div class="container">
+
+    <!-- СТРАНИЦА 1: БАНКА КОМПЛИМЕНТОВ -->
+    <section id="page-jar" class="page active">
+        <div class="card jar-wrapper">
+            <h2>Волшебная баночка</h2>
+            <p style="font-size: 14px; color: var(--text-soft);">Нажми на баночку или кнопку ниже, чтобы достать записку</p>
+
+            <div class="jar-visual" onclick="pullCompliment()">💌</div>
+
+            <div class="compliment-box" id="compliment-display">
+                Нажми на кнопку, чтобы открыть первый комплимент ✨
+            </div>
+
+            <button class="btn" onclick="pullCompliment()">Достать записку 💖</button>
+            <div class="stats-text" id="jar-stats">Открыто записок: 0 из 15</div>
+        </div>
+
+        <div class="card">
+            <h3>Добавить свою записку</h3>
+            <p style="font-size: 13px; color: var(--text-soft); margin-bottom: 10px;">Сохранится в памяти телефона</p>
+            <input type="text" id="new-compliment-input" placeholder="Например: У тебя самая красивая улыбка...">
+            <button class="btn btn-outline" onclick="addCustomCompliment()">Положить в баночку +</button>
+        </div>
+    </section>
+
+    <!-- СТРАНИЦА 2: РЕЦЕПТЫ -->
+    <section id="page-recipes" class="page">
+        <div class="chips" id="recipe-filters">
+            <button class="chip active" onclick="filterRecipes('all', this)">Все</button>
+            <button class="chip" onclick="filterRecipes('breakfast', this)">🍳 Завтраки</button>
+            <button class="chip" onclick="filterRecipes('lunch', this)">🍲 Обеды</button>
+            <button class="chip" onclick="filterRecipes('dinner', this)">🥗 Ужины</button>
+            <button class="chip" onclick="filterRecipes('fav', this)">❤️ Избранное</button>
+        </div>
+
+        <div id="recipes-container"></div>
+
+        <div class="card">
+            <h3>Добавить свой рецепт</h3>
+            <select id="rec-cat">
+                <option value="breakfast">🍳 Завтрак</option>
+                <option value="lunch">🍲 Обед</option>
+                <option value="dinner">🥗 Ужин</option>
+            </select>
+            <input type="text" id="rec-title" placeholder="Название блюда">
+            <input type="text" id="rec-time" placeholder="Время готовки (например: 25 мин)">
+            <textarea id="rec-ingredients" rows="2" placeholder="Ингредиенты через запятую"></textarea>
+            <textarea id="rec-steps" rows="3" placeholder="Как готовить..."></textarea>
+            <button class="btn" onclick="addRecipe()">Сохранить рецепт</button>
+        </div>
+    </section>
+
+    <!-- СТРАНИЦА 3: ПРИЧЁСКИ С ПЛОЙКАМИ -->
+    <section id="page-hair" class="page">
+        <div class="chips" id="hair-filters">
+            <button class="chip active" onclick="filterHair('all', this)">Все бренды</button>
+            <button class="chip" onclick="filterHair('BaByliss', this)">BaByliss</button>
+            <button class="chip" onclick="filterHair('Dewal', this)">Dewal</button>
+            <button class="chip" onclick="filterHair('Remington', this)">Remington</button>
+            <button class="chip" onclick="filterHair('fav', this)">❤️ Любимые</button>
+        </div>
+
+        <div id="hair-container"></div>
+    </section>
+
+</div>
+
+<!-- НИЖНЯЯ НАВИГАЦИЯ -->
+<nav>
+    <button class="nav-item active" onclick="switchPage('jar', 'Тёплые слова каждый день', this)">
+        <span class="icon">🫙</span>
+        <span>Баночка</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('recipes', 'Вкусные идеи на каждый день', this)">
+        <span class="icon">🍽️</span>
+        <span>Рецепты</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('hair', 'Идеи укладок с плойками', this)">
+        <span class="icon">💇‍♀️</span>
+        <span>Причёски</span>
+    </button>
+</nav>
+
+<script>
+    const defaultCompliments = [
+        "Мам, ты самая добрая, мудрая и красивая женщина на свете!",
+        "Спасибо за твоё тепло, заботу и поддержку в любую минуту ❤️",
+        "Твоя улыбка делает этот мир светлее и уютнее.",
+        "Ты вдохновляешь меня каждый день своей силой и нежностью!",
+        "Рядом с тобой всегда спокойно и хорошо, как в детстве.",
+        "У тебя золотые руки и самое большое сердце!",
+        "Ты выглядишь просто потрясающе — не забывай чаще радовать себя!",
+        "Спасибо за все твои вкусные обеды и тёплые разговоры.",
+        "Ты — главный человек в моей жизни. Очень сильно тебя люблю!",
+        "Пусть сегодня у тебя будет повод улыбнуться как минимум 10 раз 🌸",
+        "Твоя доброта возвращается к тебе сторицей. Береги себя!",
+        "Ты умеешь создавать уют из ничего — это настоящий талант.",
+        "Горжусь тем, что у меня именно такая мама!",
+        "Желаю тебе лёгкого дня, вкусного кофе и отличного настроения ☕",
+        "Ты заслуживаешь всех цветов и комплиментов этого мира 💐"
+    ];
+
+    const defaultRecipes = [
+        {
+            id: 1,
+            cat: 'breakfast',
+            catName: '🍳 Завтрак',
+            title: 'Нежные сырники с ванилью',
+            time: '20 мин',
+            ingredients: ['Творог 9% — 400 г', 'Яйцо — 1 шт.', 'Мука — 3 ст. л.', 'Сахар — 2 ст. л.', 'Ванилин — щепотка'],
+            steps: 'Разомни творог вилкой с яйцом, сахаром и ванилином. Добавь муку, сформируй шайбочки и обжарь на медленном огне по 3–4 минуты с каждой стороны до золотистой корочки.'
+        },
+        {
+            id: 2,
+            cat: 'breakfast',
+            catName: '🍳 Завтрак',
+            title: 'Омлет пуляр (пышный как облако)',
+            time: '15 мин',
+            ingredients: ['Яйца — 3 шт.', 'Молоко — 30 мл', 'Соль — по вкусу', 'Сливочное масло — 15 г'],
+            steps: 'Отдели белки от желтков. Желтки взбей с молоком и солью, белки — в крепкую пену. Вылей желтки на сковороду, сверху выложи белки, накрой крышкой и готовь 5–7 минут на слабом огне.'
+        },
+        {
+            id: 3,
+            cat: 'lunch',
+            catName: '🍲 Обед',
+            title: 'Сливочный суп с курицей и сыром',
+            time: '35 мин',
+            ingredients: ['Куриное филе — 300 г', 'Плавленый сыр — 150 г', 'Картофель — 3 шт.', 'Морковь и лук — по 1 шт.', 'Зелень'],
+            steps: 'Отвари курицу 15 минут, добавь нарезанный картофель и пассерованные морковь с луком. В конце добавь плавленый сыр, перемешай до растворения и посыпь зеленью.'
+        },
+        {
+            id: 4,
+            cat: 'lunch',
+            catName: '🍲 Обед',
+            title: 'Паста с курицей и грибами в сливках',
+            time: '25 мин',
+            ingredients: ['Спагетти — 250 г', 'Куриное филе — 250 г', 'Шампиньоны — 200 г', 'Сливки 20% — 200 мл', 'Чеснок — 1 зубчик'],
+            steps: 'Обжарь кусочки курицы с грибами и чесноком 7 минут, залей сливками и туши 5 минут. Смешай с отваренными спагетти и посыпь тёртым сыром.'
+        },
+        {
+            id: 5,
+            cat: 'dinner',
+            catName: '🥗 Ужин',
+            title: 'Запечённый лосось (или форель) с лимоном и травами',
+            time: '25 мин',
+            ingredients: ['Стейк рыбы — 2 шт.', 'Лимон — 2 дольки', 'Оливковое масло — 1 ст. л.', 'Итальянские травы, соль'],
+            steps: 'Смажь рыбу маслом, натри солью и травами, сверху положи дольку лимона. Запекай в фольге 18–20 минут при 190 °C. Подавай со свежим салатом.'
+        },
+        {
+            id: 6,
+            cat: 'dinner',
+            catName: '🥗 Ужин',
+            title: 'Тёплый салат с куриной печенью и грушей',
+            time: '20 мин',
+            ingredients: ['Куриная печень — 250 г', 'Листья салата — 1 пучок', 'Сладкая груша — 1 шт.', 'Мёд и горчица — по 1 ч. л.', 'Оливковое масло'],
+            steps: 'Быстро обжарь печень до готовности. Выложи на листья салата дольки груши и тёплую печень, полей заправкой из масла, мёда и зернистой горчицы.'
+        }
+    ];
+
+    const hairStyles = [
+        {
+            id: 101,
+            brand: 'BaByliss',
+            tool: 'Плойка BaByliss Pro (диаметр 25–32 мм или конусная)',
+            title: 'Голливудская волна',
+            temp: '180–190 °C (для тонких волос 160 °C)',
+            steps: '1. Нанеси термозащиту и раздели волосы на горизонтальные проборы.\n2. Накручивай пряди шириной 2–3 см в одном направлении (от лица), держа плойку горизонтально.\n3. Дай локонам полностью остыть, затем аккуратно прочеши гребнем с редкими зубьями и сбрызни лёгким лаком.'
+        },
+        {
+            id: 102,
+            brand: 'BaByliss',
+            tool: 'Тройная плойка-волна BaByliss Pro',
+            title: 'Пляжные локоны (Beach Waves)',
+            temp: '170–180 °C',
+            steps: '1. Выдели сухую прядь и зажми её у корней на 4–5 секунд.\n2. Переставь плойку ниже по пряди, попадая в последний изгиб волны, чтобы рисунок был плавным.\n3. В конце взбей волосы руками у корней для прикорневого объёма.'
+        },
+        {
+            id: 103,
+            brand: 'Dewal',
+            tool: 'Плойка-гофре Dewal (узкие или средние пластины)',
+            title: 'Стойкий прикорневой объём на 2 дня',
+            temp: '160–180 °C',
+            steps: '1. Отдели верхний слой волос (макушку), чтобы скрыть гофре.\n2. Пройдись щипцами-гофре только у самых корней (отступая 1 см от кожи головы) по 2–3 секунды.\n3. Накрой верхними гладкими прядями — причёска будет выглядеть пышной и естественной.'
+        },
+        {
+            id: 104,
+            brand: 'Dewal',
+            tool: 'Керамико-турмалиновая плойка Dewal (19–25 мм)',
+            title: 'Упругие романтичные кудри',
+            temp: '170–185 °C',
+            steps: '1. Держи плойку вертикально носиком вниз.\n2. Накручивай тонкие пряди жгутиком, оставляя кончик 1.5 см свободным для современного эффекта.\n3. Разбери кудри пальцами с каплей масла для блеска.'
+        },
+        {
+            id: 105,
+            brand: 'Remington',
+            tool: 'Плойка Remington PROluxe / Keratin Protect (32 мм)',
+            title: 'Лёгкий дневной объём и подкрученные концы',
+            temp: '170 °C (режим PRO+ для бережной укладки)',
+            steps: '1. Раздели волосы на 4 крупные секции.\n2. Подкрути только нижнюю треть длины по направлению от лица, задерживая на 5 секунд.\n3. Накрути пряди у лица назад — получится свежая укладка как из салона за 10 минут.'
+        },
+        {
+            id: 106,
+            brand: 'Remington',
+            tool: 'Автоматическая или конусная плойка Remington',
+            title: 'Небрежные текстурные локоны',
+            temp: '180 °C',
+            steps: '1. Чередуй направление накрутки: одну прядь крути от лица, следующую — к лицу.\n2. После остывания наклони голову вниз и встряхни волосы.\n3. Зафиксируй сухим текстурирующим спреем или лёгким лаком.'
+        }
+    ];
+
+    let state = JSON.parse(localStorage.getItem('momAppStateGlass')) || {
+        compliments: defaultCompliments,
+        openedIndices: [],
+        recipes: defaultRecipes,
+        favRecipes: [],
+        favHair: []
+    };
+
+    function saveState() {
+        localStorage.setItem('momAppStateGlass', JSON.stringify(state));
+    }
+
+    function switchPage(pageId, subtitle, btn) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + pageId).classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.getElementById('header-subtitle').textContent = subtitle;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateJarStats() {
+        document.getElementById('jar-stats').textContent =
+            `Открыто записок: ${state.openedIndices.length} из ${state.compliments.length}`;
+    }
+
+    function pullCompliment() {
+        if (state.openedIndices.length >= state.compliments.length) {
+            state.openedIndices = [];
+        }
+
+        let available = [];
+        for (let i = 0; i < state.compliments.length; i++) {
+            if (!state.openedIndices.includes(i)) available.push(i);
+        }
+
+        const randIdx = available[Math.floor(Math.random() * available.length)];
+        state.openedIndices.push(randIdx);
+        saveState();
+
+        const box = document.getElementById('compliment-display');
+        box.style.opacity = 0;
+        setTimeout(() => {
+            box.textContent = state.compliments[randIdx];
+            box.style.opacity = 1;
+        }, 160);
+
+        updateJarStats();
+    }
+
+    function addCustomCompliment() {
+        const input = document.getElementById('new-compliment-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        state.compliments.push(text);
+        saveState();
+        input.value = '';
+        updateJarStats();
+        alert('Записка добавлена в баночку! ❤️');
+    }
+
+    let currentRecipeFilter = 'all';
+
+    function renderRecipes() {
+        const container = document.getElementById('recipes-container');
+        container.innerHTML = '';
+
+        const filtered = state.recipes.filter(r => {
+            if (currentRecipeFilter === 'all') return true;
+            if (currentRecipeFilter === 'fav') return state.favRecipes.includes(r.id);
+            return r.cat === currentRecipeFilter;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="card" style="text-align:center; color:rgba(255,255,255,0.8)">В этой категории пока пусто</div>';
+            return;
+        }
+
+        filtered.forEach(r => {
+            const isFav = state.favRecipes.includes(r.id);
+            const ingList = r.ingredients.map(i => `<li>${i}</li>`).join('');
+            container.innerHTML += `
+                <div class="card">
+                    <button class="fav-btn" onclick="toggleFavRecipe(${r.id})">${isFav ? '❤️' : '🤍'}</button>
+                    <span class="tag">${r.catName}</span>
+                    <h3>${r.title}</h3>
+                    <div class="recipe-meta">⏱ Время: ${r.time}</div>
+                    <strong style="font-size:14px;">Ингредиенты:</strong>
+                    <ul class="recipe-list">${ingList}</ul>
+                    <div class="step-text"><strong>Приготовление:</strong><br>${r.steps}</div>
+                </div>
+            `;
+        });
+    }
+
+    function filterRecipes(cat, btn) {
+        currentRecipeFilter = cat;
+        document.querySelectorAll('#recipe-filters .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderRecipes();
+    }
+
+    function toggleFavRecipe(id) {
+        if (state.favRecipes.includes(id)) {
+            state.favRecipes = state.favRecipes.filter(item => item !== id);
+        } else {
+            state.favRecipes.push(id);
+        }
+        saveState();
+        renderRecipes();
+    }
+
+    function addRecipe() {
+        const cat = document.getElementById('rec-cat').value;
+        const catMap = { breakfast: '🍳 Завтрак', lunch: '🍲 Обед', dinner: '🥗 Ужин' };
+        const title = document.getElementById('rec-title').value.trim();
+        const time = document.getElementById('rec-time').value.trim() || '30 мин';
+        const ingRaw = document.getElementById('rec-ingredients').value.trim();
+        const steps = document.getElementById('rec-steps').value.trim();
+
+        if (!title || !ingRaw || !steps) {
+            alert('Заполни название, ингредиенты и способ приготовления');
+            return;
+        }
+
+        state.recipes.unshift({
+            id: Date.now(),
+            cat,
+            catName: catMap[cat],
+            title,
+            time,
+            ingredients: ingRaw.split(',').map(s => s.trim()),
+            steps
+        });
+
+        saveState();
+        document.getElementById('rec-title').value = '';
+        document.getElementById('rec-time').value = '';
+        document.getElementById('rec-ingredients').value = '';
+        document.getElementById('rec-steps').value = '';
+        renderRecipes();
+        alert('Рецепт сохранён!');
+    }
+
+    let currentHairFilter = 'all';
+
+    function renderHair() {
+        const container = document.getElementById('hair-container');
+        container.innerHTML = '';
+
+        const filtered = hairStyles.filter(h => {
+            if (currentHairFilter === 'all') return true;
+            if (currentHairFilter === 'fav') return state.favHair.includes(h.id);
+            return h.brand === currentHairFilter;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="card" style="text-align:center; color:rgba(255,255,255,0.8)">Нет сохранённых причёсок</div>';
+            return;
+        }
+
+        filtered.forEach(h => {
+            const isFav = state.favHair.includes(h.id);
+            container.innerHTML += `
+                <div class="card">
+                    <button class="fav-btn" onclick="toggleFavHair(${h.id})">${isFav ? '❤️' : '🤍'}</button>
+                    <span class="tag">${h.brand}</span>
+                    <h3>${h.title}</h3>
+                    <div class="recipe-meta">🔌 ${h.tool}<br>🌡 Температура: ${h.temp}</div>
+                    <div class="step-text">${h.steps}</div>
+                </div>
+            `;
+        });
+    }
+
+    function filterHair(brand, btn) {
+        currentHairFilter = brand;
+        document.querySelectorAll('#hair-filters .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderHair();
+    }
+
+    function toggleFavHair(id) {
+        if (state.favHair.includes(id)) {
+            state.favHair = state.favHair.filter(item => item !== id);
+        } else {
+            state.favHair.push(id);
+        }
+        saveState();
+        renderHair();
+    }
+
+    updateJarStats();
+    renderRecipes();
+    renderHair();
+</script>
+
+</body>
+</html>
